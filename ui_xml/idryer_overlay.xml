@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<component>
+  <view name="idryer_overlay"
+        extends="overlay_panel"
+        title="iDryer"
+        bg_color="#screen_bg">
+
+    <overlay_panel-overlay_content
+        style_pad_all="#space_md"
+        scrollable="true"
+        flex_flow="column"
+        style_pad_gap="#space_md">
+
+      <!-- Статус -->
+      <lv_obj width="100%" height="content"
+              flex_flow="column" style_pad_gap="#space_xs"
+              style_pad_all="#space_sm"
+              style_bg_color="#card_bg" style_radius="#border_radius">
+
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_title text="iDryer U1"/>
+          <lv_label name="status_label"
+                    text="Остановлена"
+                    style_text_font="#font_md"
+                    style_text_color="#text_secondary"/>
+        </lv_obj>
+
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body name="time_remaining_label" text="Осталось: —"/>
+          <lv_bar name="progress_bar" width="140" height="10"
+                  min_value="0" max_value="100" value="0"/>
+        </lv_obj>
+      </lv_obj>
+
+      <!-- Температура + Влажность -->
+      <lv_obj width="100%" height="content"
+              flex_flow="row" style_pad_gap="#space_md">
+
+        <!-- Температура -->
+        <lv_obj flex_grow="1" height="content"
+                flex_flow="column" style_pad_gap="#space_xs"
+                style_pad_all="#space_sm"
+                style_bg_color="#card_bg" style_radius="#border_radius">
+          <text_small text="Температура"/>
+          <lv_obj flex_flow="row" style_flex_cross_place="end" style_pad_gap="#space_xs">
+            <lv_label name="temp_current"
+                      text="—"
+                      style_text_font="#font_xxl"/>
+            <text_body text="°C"/>
+          </lv_obj>
+          <text_small name="temp_target_label" text="Цель: — °C"/>
+        </lv_obj>
+
+        <!-- Влажность -->
+        <lv_obj flex_grow="1" height="content"
+                flex_flow="column" style_pad_gap="#space_xs"
+                style_pad_all="#space_sm"
+                style_bg_color="#card_bg" style_radius="#border_radius">
+          <text_small text="Влажность"/>
+          <lv_obj flex_flow="row" style_flex_cross_place="end" style_pad_gap="#space_xs">
+            <lv_label name="humidity_current"
+                      text="—"
+                      style_text_font="#font_xxl"/>
+            <text_body text="%"/>
+          </lv_obj>
+          <text_small text=" "/>
+        </lv_obj>
+      </lv_obj>
+
+      <!-- Управление -->
+      <lv_obj width="100%" height="content"
+              flex_flow="column" style_pad_gap="#space_sm"
+              style_pad_all="#space_sm"
+              style_bg_color="#card_bg" style_radius="#border_radius">
+
+        <text_body text="Управление"/>
+
+        <!-- Температура -->
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body text="Температура"/>
+          <lv_obj flex_flow="row" style_pad_gap="#space_sm" style_flex_cross_place="center">
+            <lv_btn name="temp_minus" width="48" height="48">
+              <lv_label text="-"/>
+              <event_cb trigger="clicked" callback="on_idryer_temp_minus"/>
+            </lv_btn>
+            <lv_label name="temp_set_label" text="60" style_text_font="#font_lg" width="50"
+                      style_text_align="center"/>
+            <lv_btn name="temp_plus" width="48" height="48">
+              <lv_label text="+"/>
+              <event_cb trigger="clicked" callback="on_idryer_temp_plus"/>
+            </lv_btn>
+          </lv_obj>
+        </lv_obj>
+
+        <!-- Время -->
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body text="Время (мин)"/>
+          <lv_obj flex_flow="row" style_pad_gap="#space_sm" style_flex_cross_place="center">
+            <lv_btn name="time_minus" width="48" height="48">
+              <lv_label text="-"/>
+              <event_cb trigger="clicked" callback="on_idryer_time_minus"/>
+            </lv_btn>
+            <lv_label name="time_set_label" text="240" style_text_font="#font_lg" width="50"
+                      style_text_align="center"/>
+            <lv_btn name="time_plus" width="48" height="48">
+              <lv_label text="+"/>
+              <event_cb trigger="clicked" callback="on_idryer_time_plus"/>
+            </lv_btn>
+          </lv_obj>
+        </lv_obj>
+
+        <!-- Старт / Стоп -->
+        <lv_obj width="100%" flex_flow="row" style_pad_gap="#space_md" style_pad_top="#space_sm">
+          <lv_btn name="btn_start" flex_grow="1" height="52"
+                  style_bg_color="#success">
+            <lv_label text="Старт"/>
+            <event_cb trigger="clicked" callback="on_idryer_start"/>
+          </lv_btn>
+          <lv_btn name="btn_stop" flex_grow="1" height="52"
+                  style_bg_color="#danger">
+            <lv_label text="Стоп"/>
+            <event_cb trigger="clicked" callback="on_idryer_stop"/>
+          </lv_btn>
+        </lv_obj>
+      </lv_obj>
+
+      <!-- Оборудование -->
+      <lv_obj width="100%" height="content"
+              flex_flow="column" style_pad_gap="#space_sm"
+              style_pad_all="#space_sm"
+              style_bg_color="#card_bg" style_radius="#border_radius">
+
+        <text_body text="Оборудование"/>
+
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body text="Нагреватель"/>
+          <lv_label name="heater_label" text="— °C"/>
+        </lv_obj>
+
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body text="Вентилятор"/>
+          <lv_label name="fan_label" text="—"/>
+        </lv_obj>
+
+        <lv_obj width="100%" flex_flow="row"
+                style_flex_main_place="space_between"
+                style_flex_cross_place="center">
+          <text_body text="Заслонка"/>
+          <lv_btn name="btn_damper" width="120" height="40">
+            <lv_label name="damper_label" text="—"/>
+            <event_cb trigger="clicked" callback="on_idryer_toggle_damper"/>
+          </lv_btn>
+        </lv_obj>
+      </lv_obj>
+
+    </overlay_panel-overlay_content>
+  </view>
+</component>
